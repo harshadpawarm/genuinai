@@ -44,9 +44,10 @@ const prompt = ai.definePrompt({
 
   Based on your analysis, determine if any biases are present.
   If bias is detected:
-  1. For each recognized bias, provide the bias title in bold (e.g., **Gender Bias**) on a new line, followed by its explanation.
-  2. After detailing all biases, add a final paragraph with any other psychoanalysis of the text.
-  3. Do not include any form of summary.
+  1. For each recognized bias, provide the bias title in bold followed by colon(e.g., **Gender Bias: **).
+  2. You MUST separate each distinct bias point with TWO explicit blank newlines to ensure proper spacing. Do not put a new point right next to the previous one.
+  3. After detailing all biases, add a final paragraph with any other psychoanalysis of the text.
+  4. Do not include any form of summary.
   If no bias is detected, explain why the text is considered neutral.
 
   Set the biasDetected field to true if bias is present, otherwise false.

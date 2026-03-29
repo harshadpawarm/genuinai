@@ -146,8 +146,8 @@ export default function Home() {
         <ThemeToggle />
       </header>
       <main className="flex-1 p-4 md:p-6 lg:p-8">
-        <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2">
-          <Card className="flex flex-col">
+        <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2 lg:h-[calc(100vh-8rem)] pb-4">
+          <Card className="flex flex-col lg:h-full overflow-hidden">
             <CardHeader>
               <CardTitle>Text Input</CardTitle>
               <CardDescription>
@@ -157,7 +157,7 @@ export default function Home() {
             <CardContent className="flex-1">
               <Textarea
                 placeholder="Paste your text here..."
-                className="min-h-[300px] resize-y"
+                className="h-full min-h-[200px] resize-none"
                 value={text}
                 onChange={(e) => setText(e.target.value)}
               />
@@ -195,21 +195,22 @@ export default function Home() {
             </CardFooter>
           </Card>
 
-          <Card>
+          <Card className="flex flex-col lg:h-full overflow-hidden">
             <CardHeader>
               <CardTitle>Analysis Results</CardTitle>
               <CardDescription>
                 View the summary, bias detection, and insights from the AI.
               </CardDescription>
             </CardHeader>
-            <CardContent>
-              <Tabs value={activeTab} onValueChange={setActiveTab} className="min-h-[400px]">
+            <CardContent className="flex-1 flex flex-col overflow-hidden mb-2">
+              <Tabs value={activeTab} onValueChange={setActiveTab} className="flex flex-col h-full">
                 <TabsList className="grid w-full grid-cols-3">
                   <TabsTrigger value="summary">Summary</TabsTrigger>
                   <TabsTrigger value="bias">Bias Detection</TabsTrigger>
                   <TabsTrigger value="insights">Insights</TabsTrigger>
                 </TabsList>
-                <TabsContent value="summary" className="mt-4">
+                <div className="flex-1 flex flex-col pr-2 mt-4 min-h-0">
+                  <TabsContent value="summary" className="mt-0 data-[state=active]:flex flex-col flex-1 overflow-y-auto">
                   {isLoading && <AnalysisSkeleton />}
                   {results && (
                     <p className="text-sm text-muted-foreground leading-relaxed">
@@ -222,26 +223,26 @@ export default function Home() {
                     </p>
                   )}
                 </TabsContent>
-                <TabsContent value="bias" className="mt-4">
+                  <TabsContent value="bias" className="mt-0 data-[state=active]:flex flex-col flex-1 min-h-0">
                   {isLoading && <AnalysisSkeleton />}
                   {results &&
                     (results.bias.biasDetected ? (
-                      <Alert variant="destructive">
+                      <Alert variant="destructive" className="flex flex-col h-full overflow-hidden">
                         <AlertTriangle className="h-4 w-4" />
-                        <AlertTitle>Potential Bias Detected</AlertTitle>
+                        <AlertTitle className="mb-2 shrink-0">Potential Bias Detected</AlertTitle>
                         <AlertDescription asChild>
-                           <div className="prose prose-sm dark:prose-invert max-w-none">{formatExplanation(results.bias.biasExplanation)}</div>
+                           <div className="prose prose-sm dark:prose-invert max-w-none flex-1 overflow-y-auto pr-2">{formatExplanation(results.bias.biasExplanation)}</div>
                         </AlertDescription>
                       </Alert>
                     ) : (
                       <Alert
                         variant="default"
-                        className="border-green-500/50 text-green-700 dark:text-green-400 [&>svg]:text-green-600 dark:[&>svg]:text-green-500"
+                        className="border-green-500/50 text-green-700 dark:text-green-400 [&>svg]:text-green-600 dark:[&>svg]:text-green-500 flex flex-col h-full overflow-hidden"
                       >
                         <CheckCircle2 className="h-4 w-4" />
-                        <AlertTitle>No Bias Detected</AlertTitle>
+                        <AlertTitle className="mb-2 shrink-0">No Bias Detected</AlertTitle>
                         <AlertDescription asChild>
-                          <div className="prose prose-sm dark:prose-invert max-w-none">{formatExplanation(results.bias.biasExplanation)}</div>
+                          <div className="prose prose-sm dark:prose-invert max-w-none flex-1 overflow-y-auto pr-2">{formatExplanation(results.bias.biasExplanation)}</div>
                         </AlertDescription>
                       </Alert>
                     ))}
@@ -251,7 +252,7 @@ export default function Home() {
                     </p>
                   )}
                 </TabsContent>
-                <TabsContent value="insights" className="mt-4">
+                  <TabsContent value="insights" className="mt-0 data-[state=active]:flex flex-col flex-1 overflow-y-auto">
                   {isLoading && <AnalysisSkeleton />}
                   {results && (
                     <p className="text-sm text-muted-foreground leading-relaxed">
@@ -263,7 +264,8 @@ export default function Home() {
                       Analysis results will appear here.
                     </p>
                   )}
-                </TabsContent>
+                  </TabsContent>
+                </div>
               </Tabs>
             </CardContent>
           </Card>
