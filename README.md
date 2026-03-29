@@ -21,3 +21,6 @@ The application is built with a modern web stack and uses Google's Gemini AI mod
     3.  Each flow processes the text using a specialized prompt sent to the Gemini model.
     4.  The AI returns a structured JSON response for each analysis type.
     5.  The frontend receives the data and displays the summary, bias analysis, and insights in their respective tabs.
+ 
+ ## Use Case Example
+ <img width="1671" height="947" alt="image" src="https://github.com/user-attachments/assets/92e9bdfe-ae55-4735-b9df-667370773e2f" />
