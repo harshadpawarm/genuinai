@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 export function Logo({ className }: { className?: string }) {
   return (
     <svg
+      suppressHydrationWarning
       role="img"
       aria-label="GenuinAI Logo"
       xmlns="http://www.w3.org/2000/svg"
